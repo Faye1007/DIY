@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>罗菲 Faye | 手工作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: #FAF8F5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    color: #1A1A1A;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+    padding: 0 20px;
+  }
+
+  header {
+    max-width: 960px;
+    margin: 60px auto 40px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+
+  header p {
+    font-size: 14px;
+    color: #888;
+    letter-spacing: 4px;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: #1A1A1A;
+    margin: 24px auto;
+  }
+
+  section {
+    max-width: 960px;
+    margin: 0 auto 48px;
+  }
+
+  section h2 {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    text-align: center;
+    margin-bottom: 28px;
+    color: #333;
+  }
+
+  .grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid.cols-1 { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+
+  .grid .item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    aspect-ratio: 1;
+    background: #EDEAE6;
+  }
+
+  .grid .item.wide {
+    aspect-ratio: 4/3;
+  }
+
+  .grid .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .grid .item:hover img {
+    transform: scale(1.03);
+  }
+
+  footer {
+    max-width: 960px;
+    margin: 60px auto;
+    text-align: center;
+    padding: 32px 0;
+    border-top: 1px solid #E0DDD8;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: #999;
+    letter-spacing: 1px;
+  }
+
+  footer a {
+    color: #1A1A1A;
+    text-decoration: none;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.88);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .lightbox.active {
+    display: flex;
+  }
+
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  }
+
+  .lightbox .close {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .lightbox .close:hover { opacity: 1; }
+
+  @media (max-width: 640px) {
+    header { margin-top: 40px; margin-bottom: 28px; }
+    header h1 { font-size: 22px; }
+    .grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+    section { margin-bottom: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>罗 菲 Faye</h1>
+  <p>钩织 · 不完全作品展示</p>
+</header>
+
+<div class="divider"></div>
+
+<section>
+  <h2>包</h2>
+  <div class="grid cols-3">
+    <div class="item" onclick="openLightbox(this)"><img src="包/00c37c50cd008d7429421f4490c62d25.jpg" alt="包"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="包/0b73a1cfbf9d8837bcda08ff320f0f89.jpg" alt="包"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="包/8865808901ccd53b9ff3985e0ca3a0f4.jpg" alt="包"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="包/95d59b9c1e0cfbf05e7d551399ff545d.jpg" alt="包"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="包/9815b743f1e63d05d9ff6fc70364d13d.jpg" alt="包"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="包/9e65ecdcd78bd27ae9e0e811fa103bc8.jpg" alt="包"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="包/a89c7c593f680d11612fece635938a35.jpg" alt="包"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="包/cd4363f60453dc333db6bb8953f6d194.jpg" alt="包"></div>
+  </div>
+</section>
+
+<section>
+  <h2>帽子</h2>
+  <div class="grid cols-3">
+    <div class="item" onclick="openLightbox(this)"><img src="帽子/1c5451b2d50853baaea313a53cb7ceb6.jpg" alt="帽子"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="帽子/2919d9f3ea70b16c534307692206263d.jpg" alt="帽子"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="帽子/3f01c3022d2cc1a40492141592f66a4c.jpg" alt="帽子"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="帽子/6375f3081887e6a118958d7ab46966f3.jpg" alt="帽子"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="帽子/ab3dec3c57feff45e495ed094b07abaa.jpg" alt="帽子"></div>
+  </div>
+</section>
+
+<section>
+  <h2>发带</h2>
+  <div class="grid cols-3">
+    <div class="item" onclick="openLightbox(this)"><img src="发带/597a689f4de1915a65ae1f11498ac684.jpg" alt="发带"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="发带/718d832121442bf8bc06aff8c4f02bbe.jpg" alt="发带"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="发带/b55031233c390071f5490878ed46e1b5.jpg" alt="发带"></div>
+  </div>
+</section>
+
+<section>
+  <h2>挂件</h2>
+  <div class="grid cols-3">
+    <div class="item" onclick="openLightbox(this)"><img src="挂件/a62e212ec62feb95dedd8633b517da8c.jpg" alt="挂件"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="挂件/c341955ebc0e561f0f7c101ea707e100.jpg" alt="挂件"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="挂件/d85936a99196b2fd74f14654487edabe.jpg" alt="挂件"></div>
+  </div>
+</section>
+
+<section>
+  <h2>毛毯</h2>
+  <div class="grid cols-3">
+    <div class="item wide" onclick="openLightbox(this)"><img src="毛毯/7a6c8e37359fa5bbb049d59dc99fdec9.jpg" alt="毛毯"></div>
+    <div class="item wide" onclick="openLightbox(this)"><img src="毛毯/8dc56f65c4550751a8bc926471ac045e.jpg" alt="毛毯"></div>
+    <div class="item wide" onclick="openLightbox(this)"><img src="毛毯/bcce383c184344c680c121dae7de90b9.jpg" alt="毛毯"></div>
+  </div>
+</section>
+
+<section>
+  <h2>刺绣</h2>
+  <div class="grid cols-2">
+    <div class="item" onclick="openLightbox(this)"><img src="刺绣/2ec300c8fd9c36058a04d8da044b51a9.jpg" alt="刺绣"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="刺绣/b8d533c36bd502f3a68aaabd39afcfe4.jpg" alt="刺绣"></div>
+  </div>
+</section>
+
+<section>
+  <h2>宠物项圈</h2>
+  <div class="grid cols-2">
+    <div class="item" onclick="openLightbox(this)"><img src="宠物项圈/381825c8f1bfd13471ad4a2a026603ca.jpg" alt="宠物项圈"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="宠物项圈/3b7dc9b8911e5c7f98e015a2c0018cfa.jpg" alt="宠物项圈"></div>
+  </div>
+</section>
+
+<section>
+  <h2>应援棒</h2>
+  <div class="grid cols-2">
+    <div class="item" onclick="openLightbox(this)"><img src="应援棒/62cee1eb5b53390d4d387a577ab9dc9c.jpg" alt="应援棒"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="应援棒/e36791959597d4a25fd57678c1c9a2f5.jpg" alt="应援棒"></div>
+  </div>
+</section>
+
+<section>
+  <h2>杯垫</h2>
+  <div class="grid cols-2">
+    <div class="item" onclick="openLightbox(this)"><img src="杯垫/a7339faad682baa83d02ef11ccf06eed.jpg" alt="杯垫"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="杯垫/cf33e8167bb7727657ccdf2cee2d470b.jpg" alt="杯垫"></div>
+  </div>
+</section>
+
+<section>
+  <h2>花束</h2>
+  <div class="grid cols-2">
+    <div class="item" onclick="openLightbox(this)"><img src="花束/033e586c2432191618894bdc881bd47f.jpg" alt="花束"></div>
+    <div class="item" onclick="openLightbox(this)"><img src="花束/69daf3c9dc8bad68b6cd6175b6526fbf.jpg" alt="花束"></div>
+  </div>
+</section>
+
+<section>
+  <h2>吊带</h2>
+  <div class="grid cols-1">
+    <div class="item" onclick="openLightbox(this)"><img src="吊带/d4d36b6f15a051f8e63c960672908058.jpg" alt="吊带"></div>
+  </div>
+</section>
+
+<section>
+  <h2>杯套</h2>
+  <div class="grid cols-1">
+    <div class="item" onclick="openLightbox(this)"><img src="杯套/8c909f48a93892aaa505e7d35c1027b0.jpg" alt="杯套"></div>
+  </div>
+</section>
+
+<footer>
+  <p>罗菲 Faye · 2026</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="close">&times;</span>
+  <img id="lightbox-img" src="" alt="预览">
+</div>
+
+<script>
+function openLightbox(el) {
+  const img = el.querySelector('img');
+  document.getElementById('lightbox-img').src = img.src;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+
+</body>
+</html>
